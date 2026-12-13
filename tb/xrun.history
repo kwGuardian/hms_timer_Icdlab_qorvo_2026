@@ -1,0 +1,2 @@
+#e1(10Nov2026:02:00:00): source sim/logs/xcelium/rand_20261110_015957_2338764/lib/env.d/env.history.10Nov2026_02_00_00
+s1(10Nov2026:02:00:00):  xrun -64bit -timescale 1ns/1ps -nolog -elaborate -xmlibdirname sim/logs/xcelium/rand_20261110_015957_2338764/lib -f verif/filelists/12_Random.f -top tb_hms_rand 

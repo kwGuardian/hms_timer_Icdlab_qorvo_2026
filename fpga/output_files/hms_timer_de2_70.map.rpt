@@ -1,0 +1,809 @@
+Analysis & Synthesis report for hms_timer_de2_70
+Tue Dec 08 16:51:34 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Parameter Settings for User Entity Instance: Top-level Entity: |hms_timer_de2_70_top
+ 11. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer
+ 12. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|clock_divider:u_clock_divider
+ 13. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button
+ 14. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_sel
+ 15. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_up
+ 16. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_down
+ 17. Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|double_click:u_double_click
+ 18. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod2
+ 19. Parameter Settings for Inferred Entity Instance: lpm_divide:Div2
+ 20. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1
+ 21. Parameter Settings for Inferred Entity Instance: lpm_divide:Div1
+ 22. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 23. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 24. Port Connectivity Checks: "seg7_decoder:u_hex7"
+ 25. Port Connectivity Checks: "seg7_decoder:u_hex6"
+ 26. Port Connectivity Checks: "seg7_decoder:u_hex5"
+ 27. Port Connectivity Checks: "seg7_decoder:u_hex4"
+ 28. Port Connectivity Checks: "seg7_decoder:u_hex3"
+ 29. Port Connectivity Checks: "seg7_decoder:u_hex2"
+ 30. Port Connectivity Checks: "seg7_decoder:u_hex1"
+ 31. Port Connectivity Checks: "seg7_decoder:u_hex0"
+ 32. Elapsed Time Per Partition
+ 33. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue Dec 08 16:51:34 2026           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; hms_timer_de2_70                                ;
+; Top-level Entity Name              ; hms_timer_de2_70_top                            ;
+; Family                             ; Cyclone II                                      ;
+; Total logic elements               ; 506                                             ;
+;     Total combinational functions  ; 498                                             ;
+;     Dedicated logic registers      ; 111                                             ;
+; Total registers                    ; 111                                             ;
+; Total pins                         ; 96                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                          ;
++----------------------------------------------------------------------------+----------------------+--------------------+
+; Option                                                                     ; Setting              ; Default Value      ;
++----------------------------------------------------------------------------+----------------------+--------------------+
+; Device                                                                     ; EP2C70F896C6         ;                    ;
+; Top-level entity name                                                      ; hms_timer_de2_70_top ; hms_timer_de2_70   ;
+; Family name                                                                ; Cyclone II           ; Cyclone IV GX      ;
+; Verilog Version                                                            ; SystemVerilog_2005   ; Verilog_2001       ;
+; Use smart compilation                                                      ; Off                  ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                   ; On                 ;
+; Enable compact report table                                                ; Off                  ; Off                ;
+; Restructure Multiplexers                                                   ; Auto                 ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                  ; Off                ;
+; Preserve fewer node names                                                  ; On                   ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                  ; Off                ;
+; VHDL Version                                                               ; VHDL_1993            ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto                 ; Auto               ;
+; Safe State Machine                                                         ; Off                  ; Off                ;
+; Extract Verilog State Machines                                             ; On                   ; On                 ;
+; Extract VHDL State Machines                                                ; On                   ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                  ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000                 ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                  ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                   ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                   ; On                 ;
+; Parallel Synthesis                                                         ; On                   ; On                 ;
+; DSP Block Balancing                                                        ; Auto                 ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                   ; On                 ;
+; Power-Up Don't Care                                                        ; On                   ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                  ; Off                ;
+; Remove Duplicate Registers                                                 ; On                   ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                  ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                  ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                  ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                  ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                  ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                   ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                  ; Off                ;
+; Optimization Technique                                                     ; Balanced             ; Balanced           ;
+; Carry Chain Length                                                         ; 70                   ; 70                 ;
+; Auto Carry Chains                                                          ; On                   ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                   ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                  ; Off                ;
+; Auto ROM Replacement                                                       ; On                   ; On                 ;
+; Auto RAM Replacement                                                       ; On                   ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto                 ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto                 ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                   ; On                 ;
+; Strict RAM Replacement                                                     ; Off                  ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                   ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                  ; Off                ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                  ; Off                ;
+; Auto Resource Sharing                                                      ; Off                  ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                  ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                  ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                  ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                   ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                  ; Off                ;
+; Timing-Driven Synthesis                                                    ; Off                  ; Off                ;
+; Report Parameter Settings                                                  ; On                   ; On                 ;
+; Report Source Assignments                                                  ; On                   ; On                 ;
+; Report Connectivity Checks                                                 ; On                   ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                  ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                    ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation   ; Normal compilation ;
+; HDL message level                                                          ; Level2               ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                  ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000                 ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000                 ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                  ; 100                ;
+; Clock MUX Protection                                                       ; On                   ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                  ; Off                ;
+; Block Design Naming                                                        ; Auto                 ; Auto               ;
+; SDC constraint protection                                                  ; Off                  ; Off                ;
+; Synthesis Effort                                                           ; Auto                 ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                   ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                  ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium               ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto                 ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                   ; On                 ;
+; Synthesis Seed                                                             ; 1                    ; 1                  ;
++----------------------------------------------------------------------------+----------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                         ;
++---------------------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------+---------+
+; File Name with User-Entered Path            ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                          ; Library ;
++---------------------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------+---------+
+; hms_timer_de2_70_top.v                      ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/verify/fpga/hms_timer_de2_70_top.v        ;         ;
+; ../../rtl/hms_timer.v                       ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/hms_timer.v                           ;         ;
+; ../../rtl/reset_sync.v                      ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/reset_sync.v                          ;         ;
+; ../../rtl/clock_divider.v                   ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/clock_divider.v                       ;         ;
+; ../../rtl/fsm.v                             ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/fsm.v                                 ;         ;
+; ../../rtl/timeout_5s_counter.v              ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/timeout_5s_counter.v                  ;         ;
+; ../../rtl/background_counter.v              ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/background_counter.v                  ;         ;
+; ../../rtl/button/button_conditioning_unit.v ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/button/button_conditioning_unit.v     ;         ;
+; ../../rtl/button/button_synchronizer.v      ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/button/button_synchronizer.v          ;         ;
+; ../../rtl/button/debounce_filter.v          ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/button/debounce_filter.v              ;         ;
+; ../../rtl/button/double_click.v             ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/button/double_click.v                 ;         ;
+; ../../rtl/button/edge_detector.v            ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/button/edge_detector.v                ;         ;
+; ../../rtl/timer_counter/timer_counter.v     ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/timer_counter/timer_counter.v         ;         ;
+; ../../rtl/timer_counter/controller.v        ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/timer_counter/controller.v            ;         ;
+; ../../rtl/timer_counter/edit_value.v        ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/timer_counter/edit_value.v            ;         ;
+; ../../rtl/timer_counter/mux2_1.v            ; yes             ; User Verilog HDL File        ; E:/HUST/desginIC/Qorvo/code/rtl/timer_counter/mux2_1.v                ;         ;
+; lpm_divide.tdf                              ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/lpm_divide.tdf      ;         ;
+; abs_divider.inc                             ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/abs_divider.inc     ;         ;
+; sign_div_unsign.inc                         ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/sign_div_unsign.inc ;         ;
+; aglobal130.inc                              ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/aglobal130.inc      ;         ;
+; db/lpm_divide_25m.tdf                       ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/lpm_divide_25m.tdf         ;         ;
+; db/sign_div_unsign_9kh.tdf                  ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/sign_div_unsign_9kh.tdf    ;         ;
+; db/alt_u_div_kve.tdf                        ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/alt_u_div_kve.tdf          ;         ;
+; db/add_sub_lkc.tdf                          ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/add_sub_lkc.tdf            ;         ;
+; db/add_sub_mkc.tdf                          ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/add_sub_mkc.tdf            ;         ;
+; db/lpm_divide_vcm.tdf                       ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/lpm_divide_vcm.tdf         ;         ;
+; db/lpm_divide_15m.tdf                       ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/lpm_divide_15m.tdf         ;         ;
+; db/sign_div_unsign_8kh.tdf                  ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/sign_div_unsign_8kh.tdf    ;         ;
+; db/alt_u_div_ive.tdf                        ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/alt_u_div_ive.tdf          ;         ;
+; db/lpm_divide_ucm.tdf                       ; yes             ; Auto-Generated Megafunction  ; E:/HUST/desginIC/Qorvo/code/verify/fpga/db/lpm_divide_ucm.tdf         ;         ;
++---------------------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary          ;
++---------------------------------------------+--------+
+; Resource                                    ; Usage  ;
++---------------------------------------------+--------+
+; Estimated Total logic elements              ; 506    ;
+;                                             ;        ;
+; Total combinational functions               ; 498    ;
+; Logic element usage by number of LUT inputs ;        ;
+;     -- 4 input functions                    ; 176    ;
+;     -- 3 input functions                    ; 103    ;
+;     -- <=2 input functions                  ; 219    ;
+;                                             ;        ;
+; Logic elements by mode                      ;        ;
+;     -- normal mode                          ; 366    ;
+;     -- arithmetic mode                      ; 132    ;
+;                                             ;        ;
+; Total registers                             ; 111    ;
+;     -- Dedicated logic registers            ; 111    ;
+;     -- I/O registers                        ; 0      ;
+;                                             ;        ;
+; I/O pins                                    ; 96     ;
+; Embedded Multiplier 9-bit elements          ; 0      ;
+; Maximum fan-out node                        ; CLK_50 ;
+; Maximum fan-out                             ; 111    ;
+; Total fan-out                               ; 1857   ;
+; Average fan-out                             ; 2.63   ;
++---------------------------------------------+--------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                ;
++-------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                      ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                   ; Library Name ;
++-------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------------------+--------------+
+; |hms_timer_de2_70_top                           ; 498 (0)           ; 111 (0)      ; 0           ; 0            ; 0       ; 0         ; 96   ; 0            ; |hms_timer_de2_70_top                                                                                                 ; work         ;
+;    |hms_timer:u_hms_timer|                      ; 273 (0)           ; 111 (0)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer                                                                           ; work         ;
+;       |background_counter:u_background_counter| ; 44 (44)           ; 17 (17)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|background_counter:u_background_counter                                   ; work         ;
+;       |button_conditioning_unit:u_button|       ; 59 (0)            ; 38 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button                                         ; work         ;
+;          |button_synchronizer:u_sync_down|      ; 1 (1)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|button_synchronizer:u_sync_down         ; work         ;
+;          |button_synchronizer:u_sync_sel|       ; 1 (1)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|button_synchronizer:u_sync_sel          ; work         ;
+;          |button_synchronizer:u_sync_up|        ; 1 (1)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|button_synchronizer:u_sync_up           ; work         ;
+;          |debounce_filter:u_debounce_down|      ; 9 (9)             ; 5 (5)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_down         ; work         ;
+;          |debounce_filter:u_debounce_sel|       ; 9 (9)             ; 5 (5)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_sel          ; work         ;
+;          |debounce_filter:u_debounce_up|        ; 9 (9)             ; 5 (5)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_up           ; work         ;
+;          |double_click:u_double_click|          ; 26 (26)           ; 11 (11)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|double_click:u_double_click             ; work         ;
+;          |edge_detector:u_edge_down|            ; 1 (1)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|edge_detector:u_edge_down               ; work         ;
+;          |edge_detector:u_edge_sel|             ; 1 (1)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|edge_detector:u_edge_sel                ; work         ;
+;          |edge_detector:u_edge_up|              ; 1 (1)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|edge_detector:u_edge_up                 ; work         ;
+;       |clock_divider:u_clock_divider|           ; 47 (47)           ; 28 (28)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|clock_divider:u_clock_divider                                             ; work         ;
+;       |fsm:u_fsm|                               ; 5 (5)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|fsm:u_fsm                                                                 ; work         ;
+;       |reset_sync:u_reset_sync|                 ; 0 (0)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|reset_sync:u_reset_sync                                                   ; work         ;
+;       |timeout_5s_counter:u_timeout_5s_counter| ; 10 (10)           ; 5 (5)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timeout_5s_counter:u_timeout_5s_counter                                   ; work         ;
+;       |timer_counter:u_timer_counter|           ; 108 (0)           ; 19 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter                                             ; work         ;
+;          |controller:u_controller|              ; 3 (3)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter|controller:u_controller                     ; work         ;
+;          |edit_value:u_edit_value|              ; 88 (88)           ; 18 (18)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter|edit_value:u_edit_value                     ; work         ;
+;          |mux2_1:u_mux2_1|                      ; 17 (17)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter|mux2_1:u_mux2_1                             ; work         ;
+;    |lpm_divide:Div0|                            ; 17 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div0                                                                                 ; work         ;
+;       |lpm_divide_ucm:auto_generated|           ; 17 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div0|lpm_divide_ucm:auto_generated                                                   ; work         ;
+;          |sign_div_unsign_8kh:divider|          ; 17 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div0|lpm_divide_ucm:auto_generated|sign_div_unsign_8kh:divider                       ; work         ;
+;             |alt_u_div_ive:divider|             ; 17 (17)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div0|lpm_divide_ucm:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_ive:divider ; work         ;
+;    |lpm_divide:Div1|                            ; 30 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div1                                                                                 ; work         ;
+;       |lpm_divide_vcm:auto_generated|           ; 30 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div1|lpm_divide_vcm:auto_generated                                                   ; work         ;
+;          |sign_div_unsign_9kh:divider|          ; 30 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div1|lpm_divide_vcm:auto_generated|sign_div_unsign_9kh:divider                       ; work         ;
+;             |alt_u_div_kve:divider|             ; 30 (30)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div1|lpm_divide_vcm:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_kve:divider ; work         ;
+;    |lpm_divide:Div2|                            ; 30 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div2                                                                                 ; work         ;
+;       |lpm_divide_vcm:auto_generated|           ; 30 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div2|lpm_divide_vcm:auto_generated                                                   ; work         ;
+;          |sign_div_unsign_9kh:divider|          ; 30 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div2|lpm_divide_vcm:auto_generated|sign_div_unsign_9kh:divider                       ; work         ;
+;             |alt_u_div_kve:divider|             ; 30 (30)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Div2|lpm_divide_vcm:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_kve:divider ; work         ;
+;    |lpm_divide:Mod0|                            ; 20 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod0                                                                                 ; work         ;
+;       |lpm_divide_15m:auto_generated|           ; 20 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod0|lpm_divide_15m:auto_generated                                                   ; work         ;
+;          |sign_div_unsign_8kh:divider|          ; 20 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod0|lpm_divide_15m:auto_generated|sign_div_unsign_8kh:divider                       ; work         ;
+;             |alt_u_div_ive:divider|             ; 20 (20)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod0|lpm_divide_15m:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_ive:divider ; work         ;
+;    |lpm_divide:Mod1|                            ; 33 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod1                                                                                 ; work         ;
+;       |lpm_divide_25m:auto_generated|           ; 33 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod1|lpm_divide_25m:auto_generated                                                   ; work         ;
+;          |sign_div_unsign_9kh:divider|          ; 33 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod1|lpm_divide_25m:auto_generated|sign_div_unsign_9kh:divider                       ; work         ;
+;             |alt_u_div_kve:divider|             ; 33 (33)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod1|lpm_divide_25m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_kve:divider ; work         ;
+;    |lpm_divide:Mod2|                            ; 33 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod2                                                                                 ; work         ;
+;       |lpm_divide_25m:auto_generated|           ; 33 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod2|lpm_divide_25m:auto_generated                                                   ; work         ;
+;          |sign_div_unsign_9kh:divider|          ; 33 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod2|lpm_divide_25m:auto_generated|sign_div_unsign_9kh:divider                       ; work         ;
+;             |alt_u_div_kve:divider|             ; 33 (33)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|lpm_divide:Mod2|lpm_divide_25m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_kve:divider ; work         ;
+;    |seg7_decoder:u_hex0|                        ; 19 (19)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|seg7_decoder:u_hex0                                                                             ; work         ;
+;    |seg7_decoder:u_hex1|                        ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|seg7_decoder:u_hex1                                                                             ; work         ;
+;    |seg7_decoder:u_hex2|                        ; 19 (19)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|seg7_decoder:u_hex2                                                                             ; work         ;
+;    |seg7_decoder:u_hex3|                        ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|seg7_decoder:u_hex3                                                                             ; work         ;
+;    |seg7_decoder:u_hex4|                        ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|seg7_decoder:u_hex4                                                                             ; work         ;
+;    |seg7_decoder:u_hex5|                        ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hms_timer_de2_70_top|seg7_decoder:u_hex5                                                                             ; work         ;
++-------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 111   ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 111   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 58    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------+
+; 3:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|double_click:u_double_click|count[6]     ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timeout_5s_counter:u_timeout_5s_counter|count[2]                           ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_sel|count[1]  ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_up|count[1]   ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_down|count[1] ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|background_counter:u_background_counter|bg_sec[5]                          ;
+; 5:1                ; 6 bits    ; 18 LEs        ; 12 LEs               ; 6 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|background_counter:u_background_counter|bg_min[2]                          ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|background_counter:u_background_counter|bg_hour[1]                         ;
+; 7:1                ; 6 bits    ; 24 LEs        ; 18 LEs               ; 6 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter|edit_value:u_edit_value|set_sec[5]           ;
+; 7:1                ; 6 bits    ; 24 LEs        ; 18 LEs               ; 6 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter|edit_value:u_edit_value|set_min[5]           ;
+; 7:1                ; 5 bits    ; 20 LEs        ; 15 LEs               ; 5 LEs                  ; Yes        ; |hms_timer_de2_70_top|hms_timer:u_hms_timer|timer_counter:u_timer_counter|edit_value:u_edit_value|set_hour[0]          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |hms_timer_de2_70_top ;
++----------------------+-------+-------------------------------------------------------+
+; Parameter Name       ; Value ; Type                                                  ;
++----------------------+-------+-------------------------------------------------------+
+; P_DIV_1KHZ           ; 50000 ; Signed Integer                                        ;
+; P_DIV_1HZ            ; 1000  ; Signed Integer                                        ;
+; P_DEBOUNCE_COUNT     ; 10    ; Signed Integer                                        ;
+; P_DOUBLE_CLICK_COUNT ; 300   ; Signed Integer                                        ;
++----------------------+-------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer ;
++----------------------+-------+-------------------------------------+
+; Parameter Name       ; Value ; Type                                ;
++----------------------+-------+-------------------------------------+
+; P_DIV_1KHZ           ; 50000 ; Signed Integer                      ;
+; P_DIV_1HZ            ; 1000  ; Signed Integer                      ;
+; P_DEBOUNCE_COUNT     ; 10    ; Signed Integer                      ;
+; P_DOUBLE_CLICK_COUNT ; 300   ; Signed Integer                      ;
++----------------------+-------+-------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|clock_divider:u_clock_divider ;
++----------------+-------+-------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                    ;
++----------------+-------+-------------------------------------------------------------------------+
+; P_DIV_1KHZ     ; 50000 ; Signed Integer                                                          ;
+; P_DIV_1HZ      ; 1000  ; Signed Integer                                                          ;
++----------------+-------+-------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button ;
++----------------------+-------+-----------------------------------------------------------------------+
+; Parameter Name       ; Value ; Type                                                                  ;
++----------------------+-------+-----------------------------------------------------------------------+
+; P_DEBOUNCE_COUNT     ; 10    ; Signed Integer                                                        ;
+; P_DOUBLE_CLICK_COUNT ; 300   ; Signed Integer                                                        ;
++----------------------+-------+-----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_sel ;
++------------------+-------+----------------------------------------------------------------------------------------------------------+
+; Parameter Name   ; Value ; Type                                                                                                     ;
++------------------+-------+----------------------------------------------------------------------------------------------------------+
+; P_DEBOUNCE_COUNT ; 10    ; Signed Integer                                                                                           ;
++------------------+-------+----------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_up ;
++------------------+-------+---------------------------------------------------------------------------------------------------------+
+; Parameter Name   ; Value ; Type                                                                                                    ;
++------------------+-------+---------------------------------------------------------------------------------------------------------+
+; P_DEBOUNCE_COUNT ; 10    ; Signed Integer                                                                                          ;
++------------------+-------+---------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_down ;
++------------------+-------+-----------------------------------------------------------------------------------------------------------+
+; Parameter Name   ; Value ; Type                                                                                                      ;
++------------------+-------+-----------------------------------------------------------------------------------------------------------+
+; P_DEBOUNCE_COUNT ; 10    ; Signed Integer                                                                                            ;
++------------------+-------+-----------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: hms_timer:u_hms_timer|button_conditioning_unit:u_button|double_click:u_double_click ;
++----------------------+-------+---------------------------------------------------------------------------------------------------+
+; Parameter Name       ; Value ; Type                                                                                              ;
++----------------------+-------+---------------------------------------------------------------------------------------------------+
+; P_DOUBLE_CLICK_COUNT ; 300   ; Signed Integer                                                                                    ;
++----------------------+-------+---------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod2 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_25m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div2 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_vcm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_25m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_vcm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_15m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_ucm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex7" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; digit ; Input ; Info     ; Stuck at GND         ;
+; blank ; Input ; Info     ; Stuck at VCC         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex6" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; digit ; Input ; Info     ; Stuck at GND         ;
+; blank ; Input ; Info     ; Stuck at VCC         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex5" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; blank ; Input ; Info     ; Stuck at GND         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex4" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; blank ; Input ; Info     ; Stuck at GND         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex3" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; blank ; Input ; Info     ; Stuck at GND         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex2" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; blank ; Input ; Info     ; Stuck at GND         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex1" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; blank ; Input ; Info     ; Stuck at GND         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------------------------+
+; Port Connectivity Checks: "seg7_decoder:u_hex0" ;
++-------+-------+----------+----------------------+
+; Port  ; Type  ; Severity ; Details              ;
++-------+-------+----------+----------------------+
+; blank ; Input ; Info     ; Stuck at GND         ;
++-------+-------+----------+----------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Dec 08 16:51:31 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off hms_timer_de2_70 -c hms_timer_de2_70
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 2 design units, including 2 entities, in source file hms_timer_de2_70_top.v
+    Info (12023): Found entity 1: hms_timer_de2_70_top
+    Info (12023): Found entity 2: seg7_decoder
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/hms_timer.v
+    Info (12023): Found entity 1: hms_timer
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/reset_sync.v
+    Info (12023): Found entity 1: reset_sync
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/clock_divider.v
+    Info (12023): Found entity 1: clock_divider
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/fsm.v
+    Info (12023): Found entity 1: fsm
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/timeout_5s_counter.v
+    Info (12023): Found entity 1: timeout_5s_counter
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/background_counter.v
+    Info (12023): Found entity 1: background_counter
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/button/button_conditioning_unit.v
+    Info (12023): Found entity 1: button_conditioning_unit
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/button/button_synchronizer.v
+    Info (12023): Found entity 1: button_synchronizer
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/button/debounce_filter.v
+    Info (12023): Found entity 1: debounce_filter
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/button/double_click.v
+    Info (12023): Found entity 1: double_click
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/button/edge_detector.v
+    Info (12023): Found entity 1: edge_detector
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/timer_counter/timer_counter.v
+    Info (12023): Found entity 1: timer_counter
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/timer_counter/controller.v
+    Info (12023): Found entity 1: controller
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/timer_counter/edit_value.v
+    Info (12023): Found entity 1: edit_value
+Info (12021): Found 1 design units, including 1 entities, in source file /hust/desginic/qorvo/code/rtl/timer_counter/mux2_1.v
+    Info (12023): Found entity 1: mux2_1
+Info (12127): Elaborating entity "hms_timer_de2_70_top" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at hms_timer_de2_70_top.v(75): truncated value with size 6 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at hms_timer_de2_70_top.v(76): truncated value with size 6 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at hms_timer_de2_70_top.v(77): truncated value with size 6 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at hms_timer_de2_70_top.v(78): truncated value with size 6 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at hms_timer_de2_70_top.v(79): truncated value with size 6 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at hms_timer_de2_70_top.v(80): truncated value with size 6 to match size of target (4)
+Info (12128): Elaborating entity "hms_timer" for hierarchy "hms_timer:u_hms_timer"
+Info (12128): Elaborating entity "reset_sync" for hierarchy "hms_timer:u_hms_timer|reset_sync:u_reset_sync"
+Info (12128): Elaborating entity "clock_divider" for hierarchy "hms_timer:u_hms_timer|clock_divider:u_clock_divider"
+Info (12128): Elaborating entity "button_conditioning_unit" for hierarchy "hms_timer:u_hms_timer|button_conditioning_unit:u_button"
+Info (12128): Elaborating entity "button_synchronizer" for hierarchy "hms_timer:u_hms_timer|button_conditioning_unit:u_button|button_synchronizer:u_sync_sel"
+Info (12128): Elaborating entity "debounce_filter" for hierarchy "hms_timer:u_hms_timer|button_conditioning_unit:u_button|debounce_filter:u_debounce_sel"
+Info (12128): Elaborating entity "edge_detector" for hierarchy "hms_timer:u_hms_timer|button_conditioning_unit:u_button|edge_detector:u_edge_sel"
+Info (12128): Elaborating entity "double_click" for hierarchy "hms_timer:u_hms_timer|button_conditioning_unit:u_button|double_click:u_double_click"
+Info (12128): Elaborating entity "fsm" for hierarchy "hms_timer:u_hms_timer|fsm:u_fsm"
+Info (12128): Elaborating entity "timeout_5s_counter" for hierarchy "hms_timer:u_hms_timer|timeout_5s_counter:u_timeout_5s_counter"
+Info (12128): Elaborating entity "timer_counter" for hierarchy "hms_timer:u_hms_timer|timer_counter:u_timer_counter"
+Info (12128): Elaborating entity "controller" for hierarchy "hms_timer:u_hms_timer|timer_counter:u_timer_counter|controller:u_controller"
+Info (12128): Elaborating entity "edit_value" for hierarchy "hms_timer:u_hms_timer|timer_counter:u_timer_counter|edit_value:u_edit_value"
+Info (12128): Elaborating entity "mux2_1" for hierarchy "hms_timer:u_hms_timer|timer_counter:u_timer_counter|mux2_1:u_mux2_1"
+Info (12128): Elaborating entity "background_counter" for hierarchy "hms_timer:u_hms_timer|background_counter:u_background_counter"
+Info (12128): Elaborating entity "seg7_decoder" for hierarchy "seg7_decoder:u_hex0"
+Info (278001): Inferred 6 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod2"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div2"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod1"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div1"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0"
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod2"
+Info (12133): Instantiated megafunction "lpm_divide:Mod2" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_25m.tdf
+    Info (12023): Found entity 1: lpm_divide_25m
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9kh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_kve.tdf
+    Info (12023): Found entity 1: alt_u_div_kve
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_lkc.tdf
+    Info (12023): Found entity 1: add_sub_lkc
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_mkc.tdf
+    Info (12023): Found entity 1: add_sub_mkc
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div2"
+Info (12133): Instantiated megafunction "lpm_divide:Div2" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_vcm.tdf
+    Info (12023): Found entity 1: lpm_divide_vcm
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0"
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_15m.tdf
+    Info (12023): Found entity 1: lpm_divide_15m
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_8kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_8kh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ive.tdf
+    Info (12023): Found entity 1: alt_u_div_ive
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0"
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ucm.tdf
+    Info (12023): Found entity 1: lpm_divide_ucm
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[17]" is stuck at GND
+    Warning (13410): Pin "LEDG[4]" is stuck at GND
+    Warning (13410): Pin "LEDG[5]" is stuck at GND
+    Warning (13410): Pin "LEDG[6]" is stuck at GND
+    Warning (13410): Pin "LEDG[7]" is stuck at GND
+    Warning (13410): Pin "HEX0_DP" is stuck at VCC
+    Warning (13410): Pin "HEX1_DP" is stuck at VCC
+    Warning (13410): Pin "HEX2_DP" is stuck at GND
+    Warning (13410): Pin "HEX3_DP" is stuck at VCC
+    Warning (13410): Pin "HEX4_DP" is stuck at GND
+    Warning (13410): Pin "HEX5_D[1]" is stuck at GND
+    Warning (13410): Pin "HEX5_DP" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[0]" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[1]" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[2]" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[3]" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[4]" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[5]" is stuck at VCC
+    Warning (13410): Pin "HEX6_D[6]" is stuck at VCC
+    Warning (13410): Pin "HEX6_DP" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[0]" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[1]" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[2]" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[3]" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[4]" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[5]" is stuck at VCC
+    Warning (13410): Pin "HEX7_D[6]" is stuck at VCC
+    Warning (13410): Pin "HEX7_DP" is stuck at VCC
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 604 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 5 input pins
+    Info (21059): Implemented 91 output pins
+    Info (21061): Implemented 508 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 36 warnings
+    Info: Peak virtual memory: 4610 megabytes
+    Info: Processing ended: Tue Dec 08 16:51:34 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:02
+
+

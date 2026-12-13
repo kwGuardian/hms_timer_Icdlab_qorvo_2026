@@ -1,0 +1,85 @@
+# ####################################################################
+
+#  Created by Genus(TM) Synthesis Solution 23.10-p004_1 on Sat Dec 12 02:01:27 +07 2026
+
+# ####################################################################
+
+set sdc_version 2.0
+
+set_units -capacitance 1000fF
+set_units -time 1000ps
+
+# Set the current design
+current_design hms_timer
+
+create_clock -name "clk" -period 1000.0 -waveform {0.0 500.0} [get_ports clk]
+set_clock_transition 0.2 [get_clocks clk]
+set_load -pin_load 0.01 [get_ports {h_out[4]}]
+set_load -pin_load 0.01 [get_ports {h_out[3]}]
+set_load -pin_load 0.01 [get_ports {h_out[2]}]
+set_load -pin_load 0.01 [get_ports {h_out[1]}]
+set_load -pin_load 0.01 [get_ports {h_out[0]}]
+set_load -pin_load 0.01 [get_ports {m_out[5]}]
+set_load -pin_load 0.01 [get_ports {m_out[4]}]
+set_load -pin_load 0.01 [get_ports {m_out[3]}]
+set_load -pin_load 0.01 [get_ports {m_out[2]}]
+set_load -pin_load 0.01 [get_ports {m_out[1]}]
+set_load -pin_load 0.01 [get_ports {m_out[0]}]
+set_load -pin_load 0.01 [get_ports {s_out[5]}]
+set_load -pin_load 0.01 [get_ports {s_out[4]}]
+set_load -pin_load 0.01 [get_ports {s_out[3]}]
+set_load -pin_load 0.01 [get_ports {s_out[2]}]
+set_load -pin_load 0.01 [get_ports {s_out[1]}]
+set_load -pin_load 0.01 [get_ports {s_out[0]}]
+set_clock_gating_check -setup 0.0 
+set_input_delay -clock [get_clocks clk] -add_delay -max 100.0 [get_ports rst_n]
+set_input_delay -clock [get_clocks clk] -add_delay -max 100.0 [get_ports sel_in]
+set_input_delay -clock [get_clocks clk] -add_delay -max 100.0 [get_ports up_in]
+set_input_delay -clock [get_clocks clk] -add_delay -max 100.0 [get_ports down_in]
+set_input_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports rst_n]
+set_input_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports sel_in]
+set_input_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports up_in]
+set_input_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports down_in]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {h_out[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {h_out[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {h_out[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {h_out[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {h_out[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {m_out[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {m_out[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {m_out[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {m_out[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {m_out[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {m_out[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {s_out[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {s_out[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {s_out[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {s_out[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {s_out[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay -max 300.0 [get_ports {s_out[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {h_out[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {h_out[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {h_out[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {h_out[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {h_out[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {m_out[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {m_out[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {m_out[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {m_out[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {m_out[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {m_out[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {s_out[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {s_out[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {s_out[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {s_out[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {s_out[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay -min 0.0 [get_ports {s_out[0]}]
+set_max_fanout 32.000 [current_design]
+set_max_transition 0.5 [current_design]
+set_driving_cell -lib_cell BUFX2 -library sky130_ss_1.62_125 -pin "Y" [get_ports rst_n]
+set_driving_cell -lib_cell BUFX2 -library sky130_ss_1.62_125 -pin "Y" [get_ports sel_in]
+set_driving_cell -lib_cell BUFX2 -library sky130_ss_1.62_125 -pin "Y" [get_ports up_in]
+set_driving_cell -lib_cell BUFX2 -library sky130_ss_1.62_125 -pin "Y" [get_ports down_in]
+set_wire_load_mode "enclosed"
+set_clock_uncertainty -setup 5.0 [get_clocks clk]
+set_clock_uncertainty -hold 0.1 [get_clocks clk]
